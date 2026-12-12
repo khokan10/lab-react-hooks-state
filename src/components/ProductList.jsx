@@ -7,7 +7,7 @@ export const sampleProducts = [
   { id: 2, name: 'Milk', price: '$2.50', category: 'Dairy', inStock: false }
 ]
 
-const ProductList = ({ selectedCategory }) => {
+const ProductList = ({ selectedCategory, onAddToCart }) => {
   const filteredProducts = sampleProducts.filter((product) => {
     if (selectedCategory === 'all') {
       return true
@@ -23,7 +23,11 @@ const ProductList = ({ selectedCategory }) => {
         <p>No products available.</p>
       ) : (
         filteredProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard
+            key={product.id}
+            product={product}
+            onAddToCart={onAddToCart}
+          />
         ))
       )}
     </div>

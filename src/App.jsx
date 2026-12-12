@@ -7,8 +7,7 @@ import darkModeStyles from './styles/DarkMode.module.css'
 const App = () => {
   const [isDarkMode, setIsDarkMode] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState('all')
-
-  // TODO: Implement state for cart management
+  const [cart, setCart] = useState([])
 
   const handleToggleDarkMode = () => {
     setIsDarkMode(!isDarkMode)
@@ -16,6 +15,10 @@ const App = () => {
 
   const handleCategoryChange = (event) => {
     setSelectedCategory(event.target.value)
+  }
+
+  const handleAddToCart = (product) => {
+    setCart([...cart, product])
   }
 
   return (
@@ -44,9 +47,12 @@ const App = () => {
         </select>
       </div>
 
-      <ProductList selectedCategory={selectedCategory} />
+      <ProductList
+        selectedCategory={selectedCategory}
+        onAddToCart={handleAddToCart}
+      />
 
-      {/* TODO: Implement and render Cart component */}
+      <Cart cart={cart} />
     </div>
   )
 }
