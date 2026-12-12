@@ -6,13 +6,16 @@ import darkModeStyles from './styles/DarkMode.module.css'
 
 const App = () => {
   const [isDarkMode, setIsDarkMode] = useState(false)
+  const [selectedCategory, setSelectedCategory] = useState('all')
 
   // TODO: Implement state for cart management
 
-  // TODO: Implement state for category filtering
-
   const handleToggleDarkMode = () => {
     setIsDarkMode(!isDarkMode)
+  }
+
+  const handleCategoryChange = (event) => {
+    setSelectedCategory(event.target.value)
   }
 
   return (
@@ -28,15 +31,20 @@ const App = () => {
         onToggle={handleToggleDarkMode}
       />
 
-      {/* TODO: Implement category filter dropdown */}
-      <label>Filter by Category: </label>
-      <select>
-        <option value="all">All</option>
-        <option value="Fruits">Fruits</option>
-        <option value="Dairy">Dairy</option>
-      </select>
+      <div style={{ marginTop: '16px' }}>
+        <label htmlFor="category-filter">Filter by Category: </label>
+        <select
+          id="category-filter"
+          value={selectedCategory}
+          onChange={handleCategoryChange}
+        >
+          <option value="all">All</option>
+          <option value="Fruits">Fruits</option>
+          <option value="Dairy">Dairy</option>
+        </select>
+      </div>
 
-      <ProductList />
+      <ProductList selectedCategory={selectedCategory} />
 
       {/* TODO: Implement and render Cart component */}
     </div>
